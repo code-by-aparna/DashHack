@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TVS Workforce Dashboard</title>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: #f4f6f9;
+    color: #e31837; /* 🔴 All normal text red */
+}
+
+/* HEADINGS BLACK */
+h1, h2, h3 {
+    color: black;
+}
+/* Title with inline logo */
+.title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #e31837, #b3122a);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px;
+    box-shadow: 0 4px 12px rgba(227, 24, 55, 0.4);
+}
+
+/* Keep header text white */
+.header h1,
+.header p {
+    color: white;
+}
+/* Labels (normal text) */
+p {
+    color: black;
+}
+
+/* KPI numbers (big values) */
+.kpi h1 {
+    color: #e31837;
+}
+
+/* Keep headings black */
+h1, h2, h3 {
+    color: black;
+}
+
+/* Highlight numbers inside text */
+.value {
+    color: #e31837;
+    font-weight: bold;
+}
+
+/* NAV */
+.nav a {
+    text-decoration: none;
+    padding: 10px 15px;
+    background: #ffe5ea;
+    border-radius: 10px;
+    margin-right: 10px;
+    color: #e31837;
+}
+
+.nav a:hover {
+    background: #e31837;
+    color: white;
+}
+
+/* FILTERS */
+.filters {
+    display: flex;
+    gap: 15px;
+    margin: 20px;
+}
+
+.filter-box {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    flex: 1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+select, input {
+    margin-top: 5px;
+    padding: 5px;
+    width: 100%;
+}
+
+/* KPI */
+.kpi-row {
+    display: flex;
+    gap: 15px;
+    margin: 20px;
+}
+
+.kpi {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(255, 0, 0, 0.05);
+}
+
+/* GRID */
+.grid {
+    display: flex;
+    gap: 15px;
+    margin: 20px;
+}
+
+.card {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* PROGRESS */
+.progress {
+    height: 8px;
+    background: #ddd;
+    border-radius: 10px;
+    margin-top: 5px;
+}
+
+.fill {
+    height: 100%;
+    background: #e31837; /* 🔴 was blue */
+    border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header" id="dashboard">
+
+
+        <div>
+            <h1>TVS Workforce Dashboard</h1>
+            <p>Hosur Plant | Attendance • Production • Payroll</p>
+        </div>
+    </div>
+
+    <div class="nav">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#production">Production</a>
+        <a href="#attendance">Attendance</a>
+        <a href="#payroll">Payroll</a>
+        <a href="#pf">PF</a>
+    </div>
+
+</div>
+<!-- FILTERS -->
+<div class="filters">
+
+    <div class="filter-box">
+        📅 Date:
+        <input type="date" max="2026-04-30" value="2026-04-30">
+    </div>
+
+    <div class="filter-box">
+        🏭 Shift
+        <select>
+            <option>All Shifts</option>
+            <option>Morning</option>
+            <option>Evening</option>
+            <option>Night</option>
+        </select>
+    </div>
+
+    <div class="filter-box">
+        👷 Department
+        <select>
+            <option>Assembly</option>
+            <option>Engine</option>
+            <option>Quality</option>
+        </select>
+    </div>
+
+</div>
+
+<!-- KPI -->
+<div class="kpi-row">
+    <div class="kpi">
+        <h3>Total Production</h3>
+        <h1>3800 Units</h1>
+    </div>
+
+    <div class="kpi">
+        <h3>Missed Punch</h3>
+        <h1>25</h1>
+    </div>
+
+    <div class="kpi">
+        <h3>Late Entry</h3>
+        <h1>35</h1>
+    </div>
+
+    <div class="kpi">
+        <h3>Efficiency</h3>
+        <h1>82%</h1>
+    </div>
+</div>
+
+<!-- PRODUCTION -->
+<div id="production" class="grid">
+
+    <div class="card">
+        <h3>Shift Production (Units)</h3>
+
+        <p>Morning - 1500 Units</p>
+        <div class="progress"><div class="fill" style="width:85%"></div></div>
+
+        <p>Evening - 1300 Units</p>
+        <div class="progress"><div class="fill" style="width:75%"></div></div>
+
+        <p>Night - 1000 Units</p>
+        <div class="progress"><div class="fill" style="width:60%"></div></div>
+    </div>
+
+    <div class="card">
+        <h3>Production Insight</h3>
+        <p>Night shift output is <b>23% lower</b> than morning shift.</p>
+        <p>Main cause: <b>late entry & missed punch</b>.</p>
+        <p style="margin-top:10px;">
+            ✔ Improve shift start timing to recover ~300 units/day
+        </p>
+    </div>
+
+</div>
+
+<!-- ATTENDANCE -->
+<div id="attendance" class="grid">
+
+    <div class="card">
+        <h3>Attendance Summary</h3>
+        <p>Missed Punch: 25 employees</p>
+        <p>Late Entry: 35 employees</p>
+        <p>On-Time: 240 employees</p>
+    </div>
+
+    <div class="card">
+        <h3>Attendance Impact</h3>
+        <p>Attendance issues caused ~15% production loss.</p>
+    </div>
+
+</div>
+
+<!-- PAYROLL -->
+<div id="payroll" class="grid">
+
+    <div class="card">
+        <h3>Salary Overview</h3>
+        <p>Total Salary: ₹5,00,000</p>
+        <p>Deduction: ₹50,000</p>
+        <p>Credited: ₹4,50,000</p>
+    </div>
+
+    <div class="card">
+        <h3>Leave & Permission</h3>
+        <p>Earned Leave: 1.5 Days</p>
+        <p>Permission: 2 Hours</p>
+    </div>
+
+</div>
+
+<!-- PF -->
+<div id="pf" class="grid">
+
+    <div class="card">
+        <h3>PF Tracking</h3>
+        <p>Employee PF: ₹1,200</p>
+        <p>Employer PF: ₹1,200</p>
+        <p><b>Total: ₹2,400</b></p>
+    </div>
+
+</div>
+
+</body>
+</html>
